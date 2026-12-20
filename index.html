@@ -57,20 +57,46 @@
     for (const { data, error } of results) {
       const num = String(data.order).padStart(2, "0");
       const done = Boolean(earned[data.moduleId]);
+      const colorHex = data.gem?.colorHex || "#0f766e";
+      const gemName = data.gem?.name || `Edelstein ${data.order}`;
+
       const a = document.createElement("a");
-      a.className = "module-item";
+      a.className = "module-item" + (done ? " earned" : "");
       a.href = `./modul-${num}.html`;
-      a.innerHTML = `
-        <div>
-          <strong>Modul ${data.order}: ${data.title}</strong>
-          <div style="color:#475569; font-size:0.9rem;">
-            ${error ? `Hinweis: Daten konnten nicht geladen werden (${error})` : `${data.subtitle || ""} · ca. ${data.estimatedMinutes} Min.`}
-          </div>
-        </div>
-        <span class="chip" style="background:${done ? data.gem.colorHex : "#f1f5f9"}; color:${done ? "#fff" : "#475569"};">
-          ${done ? `◆ ${data.gem.name}` : `○ ${data.gem.name}`}
-        </span>
-      `;
+
+      const infoDiv = document.createElement("div");
+      const titleStrong = document.createElement("strong");
+      titleStrong.textContent = `Modul ${data.order}: ${data.title}`;
+      const subDiv = document.createElement("div");
+      subDiv.style.cssText = "color:#475569; font-size:0.9rem;";
+      subDiv.textContent = error
+        ? `Hinweis: Daten konnten nicht geladen werden (${error})`
+        : `${data.subtitle || ""} · ca. ${data.estimatedMinutes} Min.`;
+      infoDiv.appendChild(titleStrong);
+      infoDiv.appendChild(subDiv);
+
+      const gemWrap = document.createElement("div");
+      gemWrap.className = "module-gem";
+
+      const circle = document.createElement("div");
+      circle.className = "gem-slot" + (done ? " earned" : "");
+      if (done) {
+        circle.style.background = colorHex;
+        circle.style.borderColor = colorHex;
+        circle.textContent = "◆";
+      } else {
+        circle.textContent = String(data.order);
+      }
+
+      const caption = document.createElement("span");
+      caption.className = "module-gem-caption";
+      caption.textContent = gemName;
+
+      gemWrap.appendChild(circle);
+      gemWrap.appendChild(caption);
+
+      a.appendChild(infoDiv);
+      a.appendChild(gemWrap);
       listEl.appendChild(a);
     }
   </script>

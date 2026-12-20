@@ -172,3 +172,22 @@ input[type="text"] { width: 100%; }
   text-decoration: none; color: inherit;
 }
 .module-item:hover { border-color: var(--accent); }
+/* Edelstein-Symbol mit Namen darunter in den Modul-Karten auf index.html */
+.module-gem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  min-width: 64px;
+  flex-shrink: 0;
+}
+.module-gem-caption {
+  font-size: 0.75rem;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+}
+.module-item.earned .module-gem-caption {
+  color: var(--text);
+  font-weight: 600;
+}
