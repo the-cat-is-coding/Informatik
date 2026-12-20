@@ -1,0 +1,66 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-03",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 3,
+  "title": "Geheimschrift der Freimaurer & Gittertabellen",
+  "subtitle": "Symbol-Alphabete, Merkhilfen und Positionstausch",
+  "estimatedMinutes": 22,
+  "gem": {
+    "id": "emerald",
+    "name": "Smaragd",
+    "colorHex": "#10B981",
+    "cut": "emerald"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-freimaurer",
+        "heading": "Gittertabellen als Lernhilfe",
+        "summary": "Die Freimaurer nutzten Gittertabellen, damit man die Symbole leicht im Kopf behalten konnte. Jeder Buchstabe wird durch den Rahmen/Punkt seines Gitterfelds ersetzt.",
+        "keyTerms": [
+          "Gittertabellen",
+          "Symbol-Alphabet"
+        ],
+        "selfCheckQuestion": "Warum zeichneten die Freimaurer Gittertabellen statt 26 völlig unabhängiger Bilder zu lernen?",
+        "selfCheckAnswer": "Weil die Zuordnung so leichter merkbar ist und man Tabellen nicht aufbewahren musste."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "masonic",
+    "presetText": "GARTEN",
+    "presetKey": "GRID",
+    "allowCustomInput": true,
+    "showAlphabetHelper": false
+  },
+  "writtenTask": {
+    "id": "aufg-m3-gitter-tausch",
+    "sourceRef": "Kapitel 2, Aufgaben 3, 4 & 5 (korrigiert)",
+    "prompt": "Bearbeite auf Papier: (1) Entwirf ein eigenes Gitter-Schema für das Alphabet und notiere den Code für dein eigenes Wort. (2) Entschlüssle den Positionstausch-Geheimtext (Paare tauschen): IDSEIEEDIETSRDIEATSUNEJDHAERLAT (Hinweis: im PDF fehlt am Ende ein T – hier ergänzt).",
+    "mode": "decrypt",
+    "givenKey": "Paartausch",
+    "hints": [
+      "Jeweils Zeichen 1↔2, 3↔4, 5↔6 tauschen.",
+      "Ergebnis ist ein deutscher Satz über eine alte Idee."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "Eigenes Gitter mit Buchstabenreihenfolge anlegen und Eindeutigkeit prüfen.",
+        "intermediateValue": "Eigene Tabelle"
+      },
+      {
+        "step": 2,
+        "explanation": "ID->DI, SE->ES, IE->EI ... bis zum Ende tauschen.",
+        "intermediateValue": "DIESEIDEEISTDREITAUSENDJAHREALT"
+      }
+    ],
+    "finalAnswer": "DIESEIDEEISTDREITAUSENDJAHREALT",
+    "verificationNote": "Beim Positionstausch bleiben die Buchstaben gleich, nur ihre Reihenfolge ändert sich."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

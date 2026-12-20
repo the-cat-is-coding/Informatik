@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-08",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 8,
+  "title": "Chiffrieren durch Maskieren (Binär)",
+  "subtitle": "Kopieren bei 0, Negieren bei 1 und zweimalige Anwendung",
+  "estimatedMinutes": 22,
+  "gem": {
+    "id": "aquamarine",
+    "name": "Aquamarin",
+    "colorHex": "#06B6D4",
+    "cut": "emerald"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-maskieren",
+        "heading": "Bitweise Maskierung",
+        "summary": "Der binäre Schlüssel wird wiederholt unter den Klartext geschrieben. Bei 0 wird das Bit kopiert, bei 1 wird es negiert (0↔1). Zweimaliges Maskieren mit demselben Schlüssel ergibt wieder den Klartext.",
+        "keyTerms": [
+          "Maskieren",
+          "Bit",
+          "negieren"
+        ],
+        "selfCheckQuestion": "Warum ist Ver- und Entschlüsseln beim Maskieren derselbe Vorgang?",
+        "selfCheckAnswer": "Weil 0 zweimal kopiert und 1 zweimal negiert (0→1→0 oder 1→0→1) – das Original bleibt erhalten."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "mask-xor",
+    "presetText": "00001111",
+    "presetKey": "01001011",
+    "allowCustomInput": true,
+    "showAlphabetHelper": false
+  },
+  "writtenTask": {
+    "id": "aufg-m8-maske",
+    "sourceRef": "Kapitel 2, Aufgabe 15 & Vorbereitung Aufgabe 16",
+    "prompt": "Rechne auf Papier: (A) Wende den Schlüssel 01001011 auf 00001111 an. (B) Maskiere das Ergebnis erneut mit 01001011 und prüfe, ob der Ausgangstext zurückkommt. (C) Erkläre in einem Satz, was vor der Maskierung bei Texten wie NEIN passiert.",
+    "mode": "encrypt",
+    "givenKey": "01001011",
+    "hints": [
+      "Gleiche Bits → 0, ungleiche Bits → 1.",
+      "ASCII-Code wandelt Buchstaben zuerst in Bits um."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "00001111 XOR 01001011 berechnen.",
+        "intermediateValue": "01000100"
+      },
+      {
+        "step": 2,
+        "explanation": "01000100 XOR 01001011 berechnen.",
+        "intermediateValue": "00001111"
+      },
+      {
+        "step": 3,
+        "explanation": "Text wird zuerst binär kodiert (z. B. mit ASCII), danach maskiert.",
+        "intermediateValue": "Binärkodierung vorab"
+      }
+    ],
+    "finalAnswer": "(A) 01000100 · (B) 00001111 · (C) Vorherige Binärkodierung.",
+    "verificationNote": "Schlüssel wiederholt von links nach rechts unter den Text schreiben."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

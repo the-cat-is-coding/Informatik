@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-05",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 5,
+  "title": "SKYTALE – Transposition aus Sparta",
+  "subtitle": "Stabumfang, Zeilen-/Spalten-Schreibweise und Auslese-Strategie",
+  "estimatedMinutes": 23,
+  "gem": {
+    "id": "amethyst",
+    "name": "Amethyst",
+    "colorHex": "#8B5CF6",
+    "cut": "round"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-skytale",
+        "heading": "Positionen statt Buchstaben ändern",
+        "summary": "Bei der Skytale wird der Text zeilenweise auf ein Band um einen Stab gewickelt und beim Abwickeln spaltenweise gelesen. Ohne Stab hilft eine Tabelle mit passender Spaltenlänge.",
+        "keyTerms": [
+          "SKYTALE",
+          "Transposition",
+          "Schlüssel"
+        ],
+        "selfCheckQuestion": "Was entspricht beim Entschlüsseln ohne Stab dem Umfang des Holzstabs?",
+        "selfCheckAnswer": "Die Spaltenlänge bzw. Anzahl Zeilen der Tabelle."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "skytale",
+    "presetText": "WIRGREIFENUMDREIVONWESTENAN",
+    "presetKey": 5,
+    "allowCustomInput": true,
+    "showAlphabetHelper": false
+  },
+  "writtenTask": {
+    "id": "aufg-m5-skytale",
+    "sourceRef": "Kapitel 2, Aufgaben 8 & 9",
+    "prompt": "Bearbeite auf Papier: (A) Entschlüssle den SKYTALE-Geheimtext mit Schlüssel 3: SWSPACARHREITNEASDUELNHIDRCAUHTNUHTVEEXNRY. (B) Erkläre kurz, warum Emirs Sprung-Strategie (1, 6, 11, …) zum spaltenweisen Auslesen passt.",
+    "mode": "decrypt",
+    "givenKey": 3,
+    "hints": [
+      "Textlänge durch den Schlüssel teilen, um die Block-/Zeilenstruktur zu prüfen.",
+      "Konstante Schrittweite entspricht dem Versatz zwischen Spalten."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "Länge des Geheimtexts bestimmen und in gleichmässige Blöcke/Spalten ordnen.",
+        "intermediateValue": "42 Zeichen"
+      },
+      {
+        "step": 2,
+        "explanation": "Zeilenweise ablesen, um den Klartext zu erhalten.",
+        "intermediateValue": "Siehe Skytale-Sandbox zur Gegenprobe"
+      },
+      {
+        "step": 3,
+        "explanation": "Sprünge um k Positionen greifen genau auf dieselbe Spalten-Position im nächsten Streifen.",
+        "intermediateValue": "Schlüssel = Schrittweite"
+      }
+    ],
+    "finalAnswer": "Sauber rekonstruierter Klartext + Begründung der Sprung-Strategie.",
+    "verificationNote": "Bei ungleichen Resten am Ende auf Füllbuchstaben achten."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

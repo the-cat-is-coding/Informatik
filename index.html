@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Krypto-Lernhilfe – Übersicht (9 Module)</title>
+  <link rel="stylesheet" href="./shared/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <nav id="gem-bar" class="gem-bar" aria-label="Edelstein-Fortschritt"></nav>
+    <header>
+      <h1>Datenschutz &amp; Geheimschriften – Lernhilfe</h1>
+      <p class="meta">9 Tagesmodule (je ca. 22–28 Min.) für das 1. Jahr Langgymnasium · Lösen auf Papier · Edelsteine im Browser</p>
+    </header>
+    <section>
+      <h2>Module</h2>
+      <div id="module-list" class="module-list"></div>
+    </section>
+  </main>
+  <script type="module">
+    import { renderGemBar, loadGems } from "./shared/gem-bar.js";
+    const gemBarEl = document.getElementById("gem-bar");
+    renderGemBar(gemBarEl, null, 9);
+    const earned = loadGems();
+    const listEl = document.getElementById("module-list");
+
+    for (let i = 1; i <= 9; i++) {
+      const num = String(i).padStart(2, "0");
+      const data = await (await fetch(`./data/modul-${num}.json`)).json();
+      const done = Boolean(earned[data.moduleId]);
+      const a = document.createElement("a");
+      a.className = "module-item";
+      a.href = `./modul-${num}.html`;
+      a.innerHTML = `
+        <div>
+          <strong>Modul ${data.order}: ${data.title}</strong>
+          <div style="color:#475569; font-size:0.9rem;">${data.subtitle || ""} · ca. ${data.estimatedMinutes} Min.</div>
+        </div>
+        <span class="chip" style="background:${done ? data.gem.colorHex : "#f1f5f9"}; color:${done ? "#fff" : "#475569"};">
+          ${done ? `◆ ${data.gem.name}` : `○ ${data.gem.name}`}
+        </span>
+      `;
+      listEl.appendChild(a);
+    }
+  </script>
+</body>
+</html>

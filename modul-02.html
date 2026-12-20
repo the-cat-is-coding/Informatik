@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Modul 2 – Krypto-Lernhilfe</title>
+  <link rel="stylesheet" href="./shared/styles.css" />
+</head>
+<body>
+  <main class="container">
+    <div class="top-nav">
+      <a href="./index.html">← Alle Module</a>
+      <span style="color:#475569; font-size:0.9rem;">Modul 2 von 9</span>
+    </div>
+    <nav id="gem-bar" class="gem-bar" aria-label="Edelstein-Fortschritt"></nav>
+
+    <header>
+      <h1 id="mod-title">Lädt…</h1>
+      <div class="meta" id="mod-meta"></div>
+    </header>
+
+    <section>
+      <h2>1. Kurz-Theorie &amp; Selbsttest</h2>
+      <div id="theory-cards"></div>
+    </section>
+
+    <section>
+      <h2>2. Interaktive Sandbox</h2>
+      <div id="sandbox-root"></div>
+    </section>
+
+    <section>
+      <h2>3. Schriftliche Prüfungsaufgabe</h2>
+      <p id="task-prompt"></p>
+      <div id="task-hints" class="hints-list"></div>
+      <p class="paper-note">Auf Papier lösen – danach die Musterlösung einblenden und vergleichen.</p>
+      <button type="button" class="primary" id="btn-reveal">Lösung anzeigen</button>
+      <div id="solution-box" class="reveal-box" hidden></div>
+    </section>
+
+    <section>
+      <h2>4. Modul abschliessen</h2>
+      <p id="gem-info">Nach dem Einblenden der Lösung kannst du den Edelstein für dieses Modul einsammeln.</p>
+      <button type="button" class="primary" id="btn-complete" disabled>Edelstein einsammeln</button>
+      <div id="complete-status" class="status-note"></div>
+    </section>
+  </main>
+
+  <script type="module">
+    import { renderGemBar, awardGem } from "./shared/gem-bar.js";
+    import { mountSandbox } from "./shared/cipher-sandbox.js";
+
+    const DATA_URL = "./data/modul-02.json";
+    let solutionRevealed = false;
+
+    const gemBarEl = document.getElementById("gem-bar");
+    const modData = await (await fetch(DATA_URL)).json();
+
+    renderGemBar(gemBarEl, modData.moduleId, 9);
+    document.getElementById("mod-title").textContent = `Modul ${modData.order}: ${modData.title}`;
+    document.getElementById("mod-meta").textContent =
+      `${modData.chapter || ""} · ca. ${modData.estimatedMinutes} Min. · Edelstein: ${modData.gem.name}`;
+
+    const theoryEl = document.getElementById("theory-cards");
+    for (const card of modData.theory.cards) {
+      const div = document.createElement("div");
+      div.className = "card";
+      const chips = (card.keyTerms || []).map(k => `<span class="chip">${k}</span>`).join("");
+      div.innerHTML = `
+        <strong>${card.heading}</strong>
+        <p style="margin:6px 0;">${card.summary}</p>
+        <div class="chips">${chips}</div>
+        <div class="self-check">
+          <p class="self-check-q">Selbsttest: ${card.selfCheckQuestion}</p>
+          <button type="button" data-toggle>Lösung anzeigen</button>
+          <div class="reveal-box" hidden>${card.selfCheckAnswer}</div>
+        </div>
+      `;
+      const btn = div.querySelector("[data-toggle]");
+      const box = div.querySelector(".reveal-box");
+      btn.addEventListener("click", () => {
+        const open = box.hasAttribute("hidden");
+        if (open) { box.removeAttribute("hidden"); btn.textContent = "Lösung verbergen"; }
+        else { box.setAttribute("hidden", ""); btn.textContent = "Lösung anzeigen"; }
+      });
+      theoryEl.appendChild(div);
+    }
+
+    mountSandbox(document.getElementById("sandbox-root"), modData.sandbox);
+
+    const task = modData.writtenTask;
+    document.getElementById("task-prompt").textContent = task.prompt;
+    const hintsEl = document.getElementById("task-hints");
+    for (const h of (task.hints || [])) {
+      const s = document.createElement("span");
+      s.className = "hint-pill";
+      s.textContent = `Hinweis: ${h}`;
+      hintsEl.appendChild(s);
+    }
+
+    const btnReveal = document.getElementById("btn-reveal");
+    const solBox = document.getElementById("solution-box");
+    const btnComplete = document.getElementById("btn-complete");
+    const statusEl = document.getElementById("complete-status");
+
+    btnReveal.addEventListener("click", () => {
+      const open = solBox.hasAttribute("hidden");
+      if (!open) { solBox.setAttribute("hidden", ""); btnReveal.textContent = "Lösung anzeigen"; return; }
+      solutionRevealed = true;
+      const stepsHtml = task.solutionSteps
+        .map(s => `<li><strong>Schritt ${s.step}:</strong> ${s.explanation}${s.intermediateValue ? ` <code>(${s.intermediateValue})</code>` : ""}</li>`)
+        .join("");
+      solBox.innerHTML = `
+        <strong>Musterlösung</strong>
+        <ol style="margin:8px 0 8px 18px;">${stepsHtml}</ol>
+        <div><strong>Fazit:</strong> ${task.finalAnswer}</div>
+        ${task.verificationNote ? `<small style="color:#475569;">${task.verificationNote}</small>` : ""}
+      `;
+      solBox.removeAttribute("hidden");
+      btnReveal.textContent = "Lösung verbergen";
+      btnComplete.disabled = false;
+    });
+
+    btnComplete.addEventListener("click", () => {
+      if (!solutionRevealed) return;
+      awardGem(modData.moduleId, modData.gem);
+      renderGemBar(gemBarEl, modData.moduleId, 9);
+      statusEl.textContent = `Edelstein „${modData.gem.name}“ wurde gespeichert!`;
+    });
+  </script>
+</body>
+</html>

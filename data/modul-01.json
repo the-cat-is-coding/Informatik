@@ -1,0 +1,109 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-01",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 1,
+  "title": "Datenschutz, Geheimschriften & Begriffe",
+  "subtitle": "Klartext, Geheimtext, Chiffrierung, Dechiffrierung und Veröffentlichen im Internet",
+  "estimatedMinutes": 22,
+  "gem": {
+    "id": "quartz",
+    "name": "Bergkristall",
+    "colorHex": "#38BDF8",
+    "cut": "diamond"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-grund-geheimschriften",
+        "heading": "Warum gibt es Geheimschriften?",
+        "summary": "Früher konnten nur wenige Menschen lesen und schreiben. Als immer mehr Leute lesen lernten, entstand vor über 2500 Jahren der Bedarf, Briefe und Texte mit speziellen Geheimschriften vor Unbefugten zu schützen.",
+        "keyTerms": [
+          "Datenschutz",
+          "Geheimschriften"
+        ],
+        "selfCheckQuestion": "Was war der Grund, Geheimschriften zu entwickeln?",
+        "selfCheckAnswer": "Man wollte Texte (meistens Briefe) geheim halten, sodass nur befugte Personen den Inhalt lesen können."
+      },
+      {
+        "id": "t-klartext-geheimtext",
+        "heading": "Klartext, Geheimtext, Chiffrierung & Dechiffrierung",
+        "summary": "Einen lesbaren Text in einer natürlichen Sprache nennt man Klartext. Die Umwandlung in einen unlesbaren Text heisst Chiffrierung, das Ergebnis ist der Geheimtext. Die Rückwandlung nennt man Dechiffrierung.",
+        "keyTerms": [
+          "Klartext",
+          "Geheimtext",
+          "Chiffrierung",
+          "Dechiffrierung"
+        ],
+        "selfCheckQuestion": "Wie nennt man das Resultat der Chiffrierung und wie die Rückwandlung?",
+        "selfCheckAnswer": "Das Resultat heisst Geheimtext, die Rückwandlung heisst Dechiffrierung."
+      },
+      {
+        "id": "t-veroeffentlichen-internet",
+        "heading": "Veröffentlichen im Internet",
+        "summary": "Beim Verschicken von Dokumenten reicht ein Passwort am Computer nicht. Veröffentlichte Webseiten werden von Suchmaschinen auf Server kopiert und lassen sich nicht vollständig zurückziehen.",
+        "keyTerms": [
+          "Passwörter",
+          "Kodieren",
+          "Server",
+          "Kryptografie",
+          "Kryptoanalyse"
+        ],
+        "selfCheckQuestion": "Warum kann man eine Veröffentlichung im Internet nicht vollständig zurückziehen?",
+        "selfCheckAnswer": "Weil Suchmaschinen und andere Stellen Kopien auf eigenen Servern speichern, die man nicht löschen kann."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "concept",
+    "presetText": "GEHEIMTEXT",
+    "presetKey": 3,
+    "allowCustomInput": true,
+    "showAlphabetHelper": false
+  },
+  "writtenTask": {
+    "id": "aufg-m1-script-nah",
+    "sourceRef": "Kapitel 2, Teste dich selbst (1, 2, 3, 8, 10)",
+    "prompt": "Beantworte auf Papier: (1) Warum wurden Geheimschriften entwickelt? (2) Erkläre Klartext, Geheimtext, Chiffrierung und Dechiffrierung. (3) Nenne zwei historische Beispiele/Regionen aus dem Kapitel. (4) Was ist der Unterschied zwischen Kryptografie und Kryptoanalyse? (5) Warum ist Vorsicht beim Veröffentlichen im Internet geboten?",
+    "mode": "concept",
+    "givenKey": null,
+    "hints": [
+      "Briefe vor Unbefugten schützen.",
+      "Kryptografie = bauen, Kryptoanalyse = brechen.",
+      "Server-Kopien lassen sich nicht löschen."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "Grund: Schutz von Texten/Briefen vor Unbefugten, als immer mehr Menschen lesen lernten.",
+        "intermediateValue": "Datenschutz"
+      },
+      {
+        "step": 2,
+        "explanation": "Klartext = lesbar; Chiffrierung = Umwandlung; Geheimtext = Ergebnis; Dechiffrierung = Rückwandlung.",
+        "intermediateValue": "Begriffspaar"
+      },
+      {
+        "step": 3,
+        "explanation": "Z. B. Polybius, Freimaurer, Spartaner oder frühe Schriften aus Mesopotamien/Ägypten/Griechenland.",
+        "intermediateValue": "Historische Beispiele"
+      },
+      {
+        "step": 4,
+        "explanation": "Kryptografie = Entwickeln von Geheimschriften; Kryptoanalyse = Brechen von Geheimschriften.",
+        "intermediateValue": "Zwei Teilgebiete"
+      },
+      {
+        "step": 5,
+        "explanation": "Suchmaschinen speichern Kopien auf Servern; Kopien Dritter lassen sich nicht löschen.",
+        "intermediateValue": "Irreversibel"
+      }
+    ],
+    "finalAnswer": "Alle fünf Teilfragen anhand der Begriffe aus Kapitel 2 beantwortet.",
+    "verificationNote": "Im 1. Jahr Langgymnasium zählen klare, sachlich richtige Formulierungen nahe am Script."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

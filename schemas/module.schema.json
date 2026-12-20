@@ -1,0 +1,264 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.krypto-lernhilfe/schemas/module.schema.json",
+  "title": "KryptoLernModul",
+  "type": "object",
+  "required": [
+    "schemaVersion",
+    "moduleId",
+    "order",
+    "title",
+    "estimatedMinutes",
+    "gem",
+    "theory",
+    "sandbox",
+    "writtenTask",
+    "completionRule"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schemaVersion": {
+      "type": "string",
+      "const": "1.0.0"
+    },
+    "moduleId": {
+      "type": "string",
+      "pattern": "^kap[0-9]+-mod-[0-9]{2}$"
+    },
+    "chapter": {
+      "type": "string"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "title": {
+      "type": "string",
+      "minLength": 3
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "estimatedMinutes": {
+      "type": "integer",
+      "minimum": 20,
+      "maximum": 30
+    },
+    "gem": {
+      "type": "object",
+      "required": [
+        "id",
+        "name",
+        "colorHex",
+        "cut"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "name": {
+          "type": "string"
+        },
+        "colorHex": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$"
+        },
+        "cut": {
+          "type": "string",
+          "enum": [
+            "round",
+            "emerald",
+            "diamond",
+            "cushion"
+          ]
+        }
+      }
+    },
+    "theory": {
+      "type": "object",
+      "required": [
+        "cards"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cards": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "id",
+              "heading",
+              "summary",
+              "selfCheckQuestion",
+              "selfCheckAnswer"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "heading": {
+                "type": "string"
+              },
+              "summary": {
+                "type": "string"
+              },
+              "keyTerms": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "selfCheckQuestion": {
+                "type": "string"
+              },
+              "selfCheckAnswer": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "sandbox": {
+      "type": "object",
+      "required": [
+        "cipherType",
+        "presetText",
+        "presetKey"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "cipherType": {
+          "type": "string",
+          "enum": [
+            "concept",
+            "polybius",
+            "masonic",
+            "caesar",
+            "skytale",
+            "permutation",
+            "frequency",
+            "mask-xor",
+            "vigenere",
+            "combo"
+          ]
+        },
+        "presetText": {
+          "type": "string"
+        },
+        "presetKey": {
+          "type": [
+            "string",
+            "integer",
+            "object",
+            "null"
+          ]
+        },
+        "allowCustomInput": {
+          "type": "boolean",
+          "default": true
+        },
+        "showAlphabetHelper": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    },
+    "writtenTask": {
+      "type": "object",
+      "required": [
+        "id",
+        "prompt",
+        "mode",
+        "solutionSteps",
+        "finalAnswer"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "sourceRef": {
+          "type": "string"
+        },
+        "prompt": {
+          "type": "string"
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "encrypt",
+            "decrypt",
+            "analyze",
+            "concept"
+          ]
+        },
+        "givenKey": {
+          "type": [
+            "string",
+            "integer",
+            "object",
+            "null"
+          ]
+        },
+        "hints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "solutionSteps": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "required": [
+              "step",
+              "explanation"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "step": {
+                "type": "integer",
+                "minimum": 1
+              },
+              "explanation": {
+                "type": "string"
+              },
+              "intermediateValue": {
+                "type": "string"
+              }
+            }
+          }
+        },
+        "finalAnswer": {
+          "type": "string"
+        },
+        "verificationNote": {
+          "type": "string"
+        }
+      }
+    },
+    "completionRule": {
+      "type": "object",
+      "required": [
+        "requireAttemptBeforeReveal",
+        "awardGemOnComplete"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "requireAttemptBeforeReveal": {
+          "type": "boolean",
+          "default": false
+        },
+        "awardGemOnComplete": {
+          "type": "boolean",
+          "default": true
+        }
+      }
+    }
+  }
+}

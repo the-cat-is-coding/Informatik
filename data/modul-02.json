@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-02",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 2,
+  "title": "Die Geheimschrift von Polybius",
+  "subtitle": "5×5-Tabelle, Zusammenfassen von I/J und U/V, Ziffernpaare",
+  "estimatedMinutes": 24,
+  "gem": {
+    "id": "topaz",
+    "name": "Topas",
+    "colorHex": "#F59E0B",
+    "cut": "cushion"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-polybius-grid",
+        "heading": "Zeile zuerst, dann Spalte",
+        "summary": "In der Tabelle von Polybius wird jeder Buchstabe durch zwei Ziffern (1–5) kodiert: zuerst die Zeilennummer, dann die Spaltennummer. Für das lateinische Alphabet fasst man I/J und U/V zusammen.",
+        "keyTerms": [
+          "Alphabet des Klartexts",
+          "Alphabet des Geheimtexts",
+          "Zeile/Spalte"
+        ],
+        "selfCheckQuestion": "Wie wird im Script der Buchstabe A in der Standard-Polybius-Tabelle kodiert?",
+        "selfCheckAnswer": "Als 11 (Zeile 1, Spalte 1)."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "polybius",
+    "presetText": "POLYBIUS",
+    "presetKey": "standard",
+    "allowCustomInput": true,
+    "showAlphabetHelper": true
+  },
+  "writtenTask": {
+    "id": "aufg-m2-polybius",
+    "sourceRef": "Kapitel 2, Aufgaben 1A, 1B (bereinigt) & 2",
+    "prompt": "Löse auf Papier: (A) Kodiere POLYBIUS mit der Standard-Polybius-Tabelle. (B) Entschlüssle 3215433435344411322415335111421424155124152215141542431323422421441533 (Hinweis: Im PDF hängt am Ende fälschlich der Code von POLYBIUS – hier bereits entfernt). (C) Kodiere DERUNTERRICHTFAENGTUMACHTAN mit der umgekehrten Tabelle (Z=11, A=54).",
+    "mode": "decrypt",
+    "givenKey": "5x5 Polybius",
+    "hints": [
+      "Immer Zweierblöcke bilden (Zeile, Spalte).",
+      "Bei (C) rückwärts von Z bis A einordnen."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "POLYBIUS -> 35 34 31 53 12 24 45 43.",
+        "intermediateValue": "3534315312244543"
+      },
+      {
+        "step": 2,
+        "explanation": "Ziffernpaare aus (B) rückübersetzen.",
+        "intermediateValue": "MESOPOTAMIENWARDIEWIEGEDERSCHRIFTEN"
+      },
+      {
+        "step": 3,
+        "explanation": "Invertierte Tabelle (Z=11 bis A=54) auf den Text anwenden.",
+        "intermediateValue": "514523153221452323415242214454453243211533545242215432"
+      }
+    ],
+    "finalAnswer": "(A) 3534315312244543 · (B) MESOPOTAMIENWARDIEWIEGEDERSCHRIFTEN · (C) 514523153221452323415242214454453243211533545242215432",
+    "verificationNote": "I/J und U/V werden beim Entschlüsseln im Kontext des Wortes entschieden."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

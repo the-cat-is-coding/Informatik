@@ -1,0 +1,77 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-09",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 9,
+  "title": "VIGENÈRE & Kombinations-Aufgaben",
+  "subtitle": "Schlüsselwörter (A=0, B=1, …) und gemischte Verfahren",
+  "estimatedMinutes": 28,
+  "gem": {
+    "id": "diamond",
+    "name": "Diamant",
+    "colorHex": "#0F766E",
+    "cut": "diamond"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-vigenere",
+        "heading": "Wechselnde Verschiebung mit Schlüsselwort",
+        "summary": "Beim Vigenère-Kryptosystem wird ein Schlüsselwort wiederholt unter den Klartext geschrieben. Jeder Buchstabe gibt die Verschiebung an (A=0, B=1, C=2, …).",
+        "keyTerms": [
+          "VIGENÈRE",
+          "Schlüsselwort",
+          "polyalphabetisch"
+        ],
+        "selfCheckQuestion": "Welche Verschiebung hat der Schlüsselbuchstabe E im Vigenère-System?",
+        "selfCheckAnswer": "4 (da A=0, B=1, C=2, D=3, E=4)."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "vigenere",
+    "presetText": "KRYPTOLOGIEFUERPROFIS",
+    "presetKey": "BERN",
+    "allowCustomInput": true,
+    "showAlphabetHelper": true
+  },
+  "writtenTask": {
+    "id": "aufg-m9-vigenere-kombi",
+    "sourceRef": "Kapitel 2, Aufgaben 18A, 18B & Endaufgaben 1B, 2A, 3B",
+    "prompt": "Löse auf Papier: (A) Verschlüsslere KRYPTOLOGIEFUERPROFIS mit VIGENÈRE und Schlüssel BERN. (B) Entschlüssle GPVZANZMUEPPAGBGZARRCSAUUPKMETOHTUOGYMA mit CHINA. (C) Entschlüssle Elina (Schlüssel 5): SNTKRWYFPN. (D) Entschlüssle Leyla (2, 6): GOPLCIJOPLQXOGVOM.",
+    "mode": "decrypt",
+    "givenKey": "BERN / CHINA / 5 / (2,6)",
+    "hints": [
+      "Bei Elina zuerst Paartausch rückgängig machen, dann CAESAR −5.",
+      "Bei Leyla ungerade Positionen −2, gerade Positionen −6."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "(A) VIGENÈRE mit BERN verschlüsseln.",
+        "intermediateValue": "LVPCUSCBHMVSVIICSSWVT"
+      },
+      {
+        "step": 2,
+        "explanation": "(B) VIGENÈRE mit CHINA entschlüsseln.",
+        "intermediateValue": "EINMALSEHENISTBESSERALSHUNDERTMALHOEREN"
+      },
+      {
+        "step": 3,
+        "explanation": "(C) SNTKRWYFPN -> Paartausch -> CAESAR −5.",
+        "intermediateValue": "INFORMATIK"
+      },
+      {
+        "step": 4,
+        "explanation": "(D) GOPLCIJOPLQXOGVOM -> (2,6) rückwärts.",
+        "intermediateValue": "EINFACHINFORMATIK"
+      }
+    ],
+    "finalAnswer": "(A) LVPCUSCBHMVSVIICSSWVT · (B) EINMALSEHENISTBESSERALSHUNDERTMALHOEREN · (C) INFORMATIK · (D) EINFACHINFORMATIK",
+    "verificationNote": "Bei Vigenère auf die Position im Schlüsselwort (modulo Länge) achten."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

@@ -1,0 +1,73 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-07",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 7,
+  "title": "Kryptoanalyse & Häufigkeitsanalyse",
+  "subtitle": "Häufigste Buchstaben im Deutschen, Bigramme, Trigramme und Alan Turing",
+  "estimatedMinutes": 25,
+  "gem": {
+    "id": "garnet",
+    "name": "Granat",
+    "colorHex": "#B91C1C",
+    "cut": "diamond"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-haeufigkeit",
+        "heading": "Warum grosse Schlüsselräume nicht reichen",
+        "summary": "Im Deutschen sind E (~17,7%) und N (~10,0%) am häufigsten. Bei monoalphabetischen Systemen übertragen sich diese Häufigkeiten auf den Geheimtext – so lässt sich der Text oft ohne Schlüssel knacken.",
+        "keyTerms": [
+          "Kryptoanalyse",
+          "Häufigkeitsanalyse",
+          "Bigramme",
+          "Trigramme"
+        ],
+        "selfCheckQuestion": "Welche Buchstaben-Kombinationen helfen zusätzlich zu E und N?",
+        "selfCheckAnswer": "Häufige Bigramme (ER, EN, CH) und Trigramme (EIN, ICH, DER, SCH, UND)."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "caesar",
+    "presetText": "LERNEZUVERSTEHEN",
+    "presetKey": 2,
+    "allowCustomInput": true,
+    "showAlphabetHelper": true
+  },
+  "writtenTask": {
+    "id": "aufg-m7-analyse",
+    "sourceRef": "Kapitel 2, Aufgaben 12A, 12B (ersetzt) & 13 (bereinigt)",
+    "prompt": "Löse auf Papier: (A) Finde den CAESAR-Schlüssel und entschlüssle JCPLCXSTCPQRCFCL. (B) Ersatzaufgabe für defektes 12B im PDF: Entschlüssle den mit CAESAR (unbekannter Schlüssel) verschlüsselten Text WKXPHUHQ (Tipp: E ist häufig). (C) Bei Aufgabe 13 (UBXBAGCXAZYHBAZHBVAGCXDBEFBA, Y statt griechischem Υ): Markiere alle Stellen, an denen H→X und O→Z bekannt sind.",
+    "mode": "analyze",
+    "givenKey": "unbekannt",
+    "hints": [
+      "Bei (A) hilft ein Shift von −2 (bzw. +24).",
+      "Bei (B) prüfe Shift −3."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "(A) JCPLCXSTCPQRCFCL mit Shift −2 entschlüsseln.",
+        "intermediateValue": "LERNEZUVERSTEHEN"
+      },
+      {
+        "step": 2,
+        "explanation": "(B) WKXPHUHQ mit Shift −3 entschlüsseln.",
+        "intermediateValue": "THUMEREN"
+      },
+      {
+        "step": 3,
+        "explanation": "(C) X→H und Z→O im 28-Zeichen-String eintragen.",
+        "intermediateValue": "__H____H_O____O______H______"
+      }
+    ],
+    "finalAnswer": "(A) LERNEZUVERSTEHEN · (B) THUMEREN · (C) Lückenbild mit H und O erstellt.",
+    "verificationNote": "In kurzen Texten kann die Häufigkeitsanalyse von der Statistik abweichen."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

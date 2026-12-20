@@ -1,0 +1,78 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-04",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 4,
+  "title": "Kryptosystem CAESAR & Passwörter",
+  "subtitle": "Verschiebung 1–25, Schlüssel, Kerckhoffs und Passwortregeln",
+  "estimatedMinutes": 25,
+  "gem": {
+    "id": "sapphire",
+    "name": "Saphir",
+    "colorHex": "#2563EB",
+    "cut": "diamond"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-caesar",
+        "heading": "Sammlung von 25 Geheimschriften",
+        "summary": "CAESAR besteht aus 25 Geheimschriften (Schlüssel 1 bis 25). Jeder Buchstabe wird um i Positionen zyklisch nach rechts verschoben.",
+        "keyTerms": [
+          "Kryptosystem",
+          "Schlüssel",
+          "CAESAR"
+        ],
+        "selfCheckQuestion": "Warum ist CAESAR ein Kryptosystem und nicht nur eine einzelne Geheimschrift?",
+        "selfCheckAnswer": "Weil es eine Sammlung von 25 Geheimschriften ist, aus denen der Schlüssel (1–25) die konkrete Schrift auswählt."
+      },
+      {
+        "id": "t-passwoerter",
+        "heading": "Regeln für gute Passwörter",
+        "summary": "Mindestens 8 Zeichen, nicht an Namen/Hobbys erinnern, Zeichen mischen, nicht wiederverwenden, nicht verraten.",
+        "keyTerms": [
+          "Passwörter",
+          "Schlüssel"
+        ],
+        "selfCheckQuestion": "Warum ist «abcd1234» ein schlechtes Passwort?",
+        "selfCheckAnswer": "Es ist leicht lernbar und damit leicht zu erraten oder durchzuprobieren."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "caesar",
+    "presetText": "WASWUERDEPASSIEREN",
+    "presetKey": 5,
+    "allowCustomInput": true,
+    "showAlphabetHelper": true
+  },
+  "writtenTask": {
+    "id": "aufg-m4-caesar",
+    "sourceRef": "Kapitel 2, Aufgaben 6 & 7",
+    "prompt": "Löse auf Papier: (A) Chiffriere mit CAESAR (i = 5): WASWUERDEPASSIERENWENNDIEVERSCHIEBUNGSECHSUNDZWANZIGWAERE. (B) Entschlüssle mit CAESAR (i = 2, rückwärts): FCVGPUKEJGTJGKVYKTFKOOGTYKEJVKIGT.",
+    "mode": "decrypt",
+    "givenKey": "i = 5 / i = 2",
+    "hints": [
+      "Nach Z geht es wieder bei A weiter.",
+      "Entschlüsseln bei i = 2 bedeutet −2 im Alphabet."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "Shift +5 auf den Klartext aus (A) anwenden.",
+        "intermediateValue": "BFXBZJWIJUFXXNJWJSBJSSINJAJWXHMNJGZSLXJHMXZSIEBFSENLBFJWJ"
+      },
+      {
+        "step": 2,
+        "explanation": "Shift −2 auf den Geheimtext aus (B) anwenden.",
+        "intermediateValue": "DATENSICHERHEITWIRDIMMERWICHTIGER"
+      }
+    ],
+    "finalAnswer": "(A) BFXBZJWIJUFXXNJWJSBJSSINJAJWXHMNJGZSLXJHMXZSIEBFSENLBFJWJ · (B) DATENSICHERHEITWIRDIMMERWICHTIGER",
+    "verificationNote": "Wichtig: Bei (B) rückwärts schieben (F→D, C→A, V→T)."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}

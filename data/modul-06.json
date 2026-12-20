@@ -1,0 +1,72 @@
+{
+  "schemaVersion": "1.0.0",
+  "moduleId": "kap2-mod-06",
+  "chapter": "Datenschutz und Geheimschriften",
+  "order": 6,
+  "title": "PERMUTATION & Monoalphabetik",
+  "subtitle": "26! Schlüssel, Zuordnungstabellen und Grenzen grosser Schlüsselräume",
+  "estimatedMinutes": 24,
+  "gem": {
+    "id": "ruby",
+    "name": "Rubin",
+    "colorHex": "#E11D48",
+    "cut": "cushion"
+  },
+  "theory": {
+    "cards": [
+      {
+        "id": "t-permutation",
+        "heading": "Riesige Schlüsselmengen",
+        "summary": "Beim Kryptosystem PERMUTATION wird jeder Buchstabe eindeutig einem anderen zugeordnet (26·25·24·…·1 Möglichkeiten). Es ist monoalphabetisch: Gleiche Klartextbuchstaben ergeben stets denselben Geheimtextbuchstaben.",
+        "keyTerms": [
+          "PERMUTATION",
+          "monoalphabetisch",
+          "Schlüsselraum"
+        ],
+        "selfCheckQuestion": "Ist CAESAR ein monoalphabetisches Kryptosystem?",
+        "selfCheckAnswer": "Ja, weil jeder Klartextbuchstabe bei festem Schlüssel immer durch denselben Buchstaben ersetzt wird."
+      }
+    ]
+  },
+  "sandbox": {
+    "cipherType": "permutation",
+    "presetText": "DANTEALIGHIERI",
+    "presetKey": "ZEABCDYXWHIVUTGFJKRQLMSNPO",
+    "allowCustomInput": true,
+    "showAlphabetHelper": true
+  },
+  "writtenTask": {
+    "id": "aufg-m6-permutation",
+    "sourceRef": "Kapitel 2, Aufgaben 10A & 10B (korrigiert)",
+    "prompt": "Entschlüssle mit dem Schlüssel aus Beispiel 5 (Klartext: ABCDEFGHIJKLMNOPQRSTUVWXYZ → Geheimtext: ZEABCDYXWHIVUTGFJKRQLMSNPO): (A) BZTQCZVWYXWCKW. (B) YCBLVBWRQBCKRAXVLCRRCVDLCKDKCLBC.",
+    "mode": "decrypt",
+    "givenKey": "ZEABCDYXWHIVUTGFJKRQLMSNPO",
+    "hints": [
+      "Jeden Geheimtextbuchstaben unten suchen und den Buchstaben direkt darüber notieren.",
+      "Im PDF stehen bei den Lösungen kleine Tippfehler (ALIHIERI / FURFEUDE)."
+    ],
+    "solutionSteps": [
+      {
+        "step": 1,
+        "explanation": "Rück-Zuordnungstabelle Geheimtext -> Klartext anlegen.",
+        "intermediateValue": "B->D, Z->A, T->N ..."
+      },
+      {
+        "step": 2,
+        "explanation": "(A) Buchstabe für Buchstabe entschlüsseln.",
+        "intermediateValue": "DANTEALIGHIERI"
+      },
+      {
+        "step": 3,
+        "explanation": "(B) Buchstabe für Buchstabe entschlüsseln.",
+        "intermediateValue": "GEDULDISTDERSCHLUESSELFUERFREUDE"
+      }
+    ],
+    "finalAnswer": "(A) DANTEALIGHIERI · (B) GEDULDISTDERSCHLUESSELFUERFREUDE",
+    "verificationNote": "Schreibweise mit UE für Ü beachten."
+  },
+  "completionRule": {
+    "requireAttemptBeforeReveal": false,
+    "awardGemOnComplete": true
+  }
+}
