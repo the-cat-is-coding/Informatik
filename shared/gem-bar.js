@@ -52,12 +52,7 @@ export function renderGemBox(container, modulesMeta) {
       slot.textContent = String(mod.order);
     }
 
-    const caption = document.createElement("span");
-    caption.className = "gem-caption";
-    caption.textContent = gemName;
-
     item.appendChild(slot);
-    item.appendChild(caption);
 
     if (idx < 5) row1.appendChild(item);
     else row2.appendChild(item);
