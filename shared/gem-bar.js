@@ -12,32 +12,62 @@ export function awardGem(moduleId, gemMeta) {
   return data;
 }
 
-export function renderGemBar(container, currentModuleId, totalModules = 9) {
-  const data = loadGems();
+export function renderGemBox(container, modulesMeta) {
+  const earned = loadGems();
   container.innerHTML = "";
-  const label = document.createElement("span");
-  label.textContent = "Edelsteine:";
-  label.style.fontWeight = "600";
-  label.style.marginRight = "4px";
+
+  const label = document.createElement("div");
+  label.className = "gem-box-label";
+  label.textContent = "Edelsteine";
   container.appendChild(label);
 
-  for (let i = 1; i <= totalModules; i++) {
-    const id = `kap2-mod-${String(i).padStart(2, "0")}`;
-    const slot = document.createElement("a");
-    slot.href = `./modul-${String(i).padStart(2, "0")}.html`;
-    slot.className = "gem-slot";
-    if (id === currentModuleId) slot.classList.add("current");
-    const entry = data[id];
-    if (entry) {
-      slot.classList.add("earned");
-      slot.style.background = entry.colorHex || "#0f766e";
-      slot.style.borderColor = entry.colorHex || "#0f766e";
-      slot.title = `Modul ${i}: ${entry.name} (abgeschlossen)`;
+  const rowsWrap = document.createElement("div");
+  rowsWrap.className = "gem-rows";
+
+  const row1 = document.createElement("div");
+  row1.className = "gem-row";
+
+  const row2 = document.createElement("div");
+  row2.className = "gem-row";
+
+  modulesMeta.forEach((mod, idx) => {
+    const num = String(mod.order).padStart(2, "0");
+    const entry = earned[mod.moduleId];
+    const isEarned = Boolean(entry);
+    const gemName = (entry && entry.name) || (mod.gem && mod.gem.name) || `Modul ${mod.order}`;
+    const colorHex = (entry && entry.colorHex) || (mod.gem && mod.gem.colorHex) || "#0f766e";
+
+    const item = document.createElement("a");
+    item.href = `./modul-${num}.html`;
+    item.className = "gem-item" + (isEarned ? " earned" : "");
+    item.title = `Modul ${mod.order}: ${gemName}${isEarned ? " (abgeschlossen)" : " (noch offen)"}`;
+
+    const slot = document.createElement("div");
+    slot.className = "gem-slot" + (isEarned ? " earned" : "");
+    if (isEarned) {
+      slot.style.background = colorHex;
+      slot.style.borderColor = colorHex;
       slot.textContent = "◆";
     } else {
-      slot.title = `Modul ${i}: noch offen`;
-      slot.textContent = String(i);
+      slot.textContent = String(mod.order);
     }
-    container.appendChild(slot);
-  }
+
+    const caption = document.createElement("span");
+    caption.className = "gem-caption";
+    caption.textContent = gemName;
+
+    item.appendChild(slot);
+    item.appendChild(caption);
+
+    if (idx < 5) row1.appendChild(item);
+    else row2.appendChild(item);
+  });
+
+  rowsWrap.appendChild(row1);
+  rowsWrap.appendChild(row2);
+  container.appendChild(rowsWrap);
+}
+
+export function renderGemBar(container, modulesMeta) {
+  return renderGemBox(container, modulesMeta);
 }

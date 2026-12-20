@@ -5,8 +5,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Modul 4 – Krypto-Lernhilfe</title>
   <link rel="icon" type="image/png" href="./favicon.png" />
-  <link rel="apple-touch-icon" href="./favicon.png" />
-  <link rel="manifest" href="./manifest.json" />
   <link rel="stylesheet" href="./shared/styles.css" />
 </head>
 <body>
@@ -15,7 +13,6 @@
       <a href="./index.html">← Alle Module</a>
       <span style="color:#475569; font-size:0.9rem;">Modul 4 von 9</span>
     </div>
-    <nav id="gem-bar" class="gem-bar" aria-label="Edelstein-Fortschritt"></nav>
 
     <header>
       <h1 id="mod-title">Lädt…</h1>
@@ -50,16 +47,14 @@
   </main>
 
   <script type="module">
-    import { renderGemBar, awardGem } from "./shared/gem-bar.js";
+    import { awardGem } from "./shared/gem-bar.js";
     import { mountSandbox } from "./shared/cipher-sandbox.js";
 
     const DATA_URL = "./data/modul-04.json";
     let solutionRevealed = false;
 
-    const gemBarEl = document.getElementById("gem-bar");
     const modData = await (await fetch(DATA_URL)).json();
 
-    renderGemBar(gemBarEl, modData.moduleId, 9);
     document.getElementById("mod-title").textContent = `Modul ${modData.order}: ${modData.title}`;
     document.getElementById("mod-meta").textContent =
       `${modData.chapter || ""} · ca. ${modData.estimatedMinutes} Min. · Edelstein: ${modData.gem.name}`;
@@ -104,7 +99,6 @@
     const btnReveal = document.getElementById("btn-reveal");
     const solBox = document.getElementById("solution-box");
     const btnComplete = document.getElementById("btn-complete");
-    const statusEl = document.getElementById("complete-status");
 
     btnReveal.addEventListener("click", () => {
       const open = solBox.hasAttribute("hidden");
@@ -127,8 +121,7 @@
     btnComplete.addEventListener("click", () => {
       if (!solutionRevealed) return;
       awardGem(modData.moduleId, modData.gem);
-      renderGemBar(gemBarEl, modData.moduleId, 9);
-      statusEl.textContent = `Edelstein „${modData.gem.name}“ wurde gespeichert!`;
+      window.location.href = "./index.html";
     });
   </script>
 </body>

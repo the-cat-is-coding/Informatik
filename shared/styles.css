@@ -24,18 +24,75 @@ body {
 .container { max-width: 880px; margin: 0 auto; padding: 20px 16px 64px; }
 .top-nav { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 10px; flex-wrap: wrap; }
 .top-nav a { color: var(--accent); text-decoration: none; font-weight: 600; }
-.gem-bar {
-  display: flex; flex-wrap: wrap; gap: 8px; align-items: center;
-  background: var(--surface); border: 1px solid var(--border);
-  border-radius: 14px; padding: 12px 14px; margin-bottom: 18px;
+
+/* Tabellenartige Edelsteinbox auf index.html */
+.gem-box {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 14px;
+  align-items: start;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  margin-bottom: 18px;
+}
+.gem-box-label {
+  font-weight: 700;
+  color: var(--text);
+  padding-top: 4px;
+  white-space: nowrap;
+}
+.gem-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  overflow-x: auto;
+}
+.gem-row {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(64px, 1fr));
+  gap: 8px;
+  justify-items: start;
+}
+.gem-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  text-decoration: none;
+  color: var(--text);
+  width: 68px;
 }
 .gem-slot {
-  width: 34px; height: 34px; border-radius: 999px;
-  border: 2px dashed #94a3b8; display: grid; place-items: center;
-  font-size: 12px; color: #64748b; background: #f8fafc; text-decoration: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 2px dashed #94a3b8;
+  display: grid;
+  place-items: center;
+  font-size: 12px;
+  color: #64748b;
+  background: #f8fafc;
+  flex-shrink: 0;
 }
-.gem-slot.earned { border-style: solid; color: #fff; font-weight: 700; }
-.gem-slot.current { outline: 3px solid rgba(15,118,110,0.22); }
+.gem-slot.earned {
+  border-style: solid;
+  color: #fff;
+  font-weight: 700;
+}
+.gem-caption {
+  font-size: 0.72rem;
+  line-height: 1.2;
+  color: var(--muted);
+  text-align: center;
+  word-break: break-word;
+}
+.gem-item.earned .gem-caption {
+  color: var(--text);
+  font-weight: 600;
+}
+
 header h1 { margin: 0 0 6px; font-size: 1.65rem; }
 .meta { color: var(--muted); font-size: 0.95rem; margin-bottom: 18px; }
 section {
